@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Digital Freedom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFBF1; --surface:#FFFFFF; --surface2:#FFF3D6; --ink:#191C24; --muted:#6B7280; --line:#EADFC6;
+    --accent:#FF4D2E; --accent2:#0EA47A; --accent3:#FFB800; --dark:#191C24;
+    --radius:20px; --shadow:0 10px 30px rgba(25,28,36,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#11131A; --surface:#1B1E28; --surface2:#232633; --ink:#F5F1E8; --muted:#A8ADBB; --line:#2E3242; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+  button,[role="button"],select,input,textarea{font:inherit}
+  button{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 18px 48px}
+  .appname{font-weight:800;letter-spacing:.14em;font-size:13px;color:var(--accent);margin-bottom:10px}
+  .btn:disabled{background:var(--surface2)!important;color:var(--muted)!important;border-color:var(--line)!important}
+  .hero{padding:10px 0 14px}
+  .hero h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(32px,6vw,58px);line-height:.95;letter-spacing:-.02em;margin:0 0 10px;max-width:760px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:0;color:var(--muted);font-size:17px;line-height:1.5;max-width:680px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 18px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .step b{display:block;font-size:20px;font-family:"Bricolage Grotesque",sans-serif}
+  .step span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+  .jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .jump a{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px}
+  .layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+  @media(max-width:860px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .stage-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+  .stage-head strong{font-size:14px;letter-spacing:.02em}
+  .badge{font-size:12px;font-weight:700;background:var(--surface2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+  .badge.live{background:#FFE3DC;color:#8A1E0A;border-color:#FFC4B3}
+  @media(prefers-color-scheme:dark){.badge.live{color:#FFB4A3}}
+  .canvas-wrap{background:#0F1117;display:flex;align-items:center;justify-content:center;min-height:340px;position:relative}
+  canvas{width:100%;height:auto;display:block;max-height:68vh;object-fit:contain;background:#0F1117}
+  .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#EDEEF2;gap:8px}
+  .empty .big{font-size:44px;line-height:1}
+  .empty p{margin:0;color:#B9BECB;max-width:340px;line-height:1.5;font-size:15px}
+  .stage-foot{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px}
+  .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--accent);color:white;border-color:var(--accent);flex:1;min-width:160px;font-size:16px;padding:12px 18px}
+  .btn.teal{background:var(--accent2);color:white;border-color:var(--accent2)}
+  .btn.darkbtn{background:var(--dark);color:#FFFBF1;border-color:var(--dark)}
+  @media(prefers-color-scheme:dark){.btn.darkbtn{background:#F5F1E8;color:#11131A;border-color:#F5F1E8}}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.recording,.btn.on{background:#D91E06;color:#fff;border-color:#D91E06}
+  .panel{padding:18px}
+  .panel h2,.sec-head h2{margin:0 0 6px;font-family:"Bricolage Grotesque",sans-serif;font-size:22px}
+  .panel label{font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);display:block;margin:18px 0 8px}
+  .panel label:first-child{margin-top:0}
+  .drop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;background:var(--surface2);cursor:pointer}
+  .drop strong{display:block;font-size:16px;margin-bottom:4px}
+  .drop span{color:var(--muted);font-size:14px}
+  .drop.drag{border-color:var(--accent);background:#FFEDE8}
+  textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);color:var(--ink);resize:vertical;line-height:1.45;font-size:16px}
+  textarea:focus{outline:3px solid rgba(255,77,46,.25);border-color:var(--accent)}
+  textarea.small{min-height:78px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:600;font-size:14px;min-height:40px}
+  .chip.active{background:var(--dark);color:#FFFBF1;border-color:var(--dark)}
+  @media(prefers-color-scheme:dark){.chip.active{background:#F5F1E8;color:#11131A}}
+  .detected{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:28px}
+  .tag{font-size:12px;font-weight:700;background:#E6F7F1;color:#065F46;padding:5px 9px;border-radius:999px;border:1px solid #BFEAD9}
+  @media(prefers-color-scheme:dark){.tag{background:#12332A;color:#7EE8C7;border-color:#1E4D3E}}
+  .tag.none{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sliders label{margin:0 0 6px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+  input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+  .hint{font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px}
+  .examples{margin-top:6px;display:grid;gap:8px}
+  .example{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 13px;cursor:pointer;line-height:1.4}
+  .example b{display:block;font-size:14px}
+  .example span{font-size:13px;color:var(--muted)}
+  .status{font-size:14px;font-weight:600;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);margin-top:14px;line-height:1.4}
+  .foot-note{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.5;text-align:center}
+  .video-bar{flex-direction:column;align-items:stretch}
+  .len-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .len-label{font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+  .big-video{font-size:17px;padding:14px 18px;width:100%}
+  .progress{height:10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+  .progress>div{height:100%;width:0%;background:var(--accent2);transition:width .12s linear}
+  .video-out{padding:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+  .video-out[hidden]{display:none}
+  .video-out strong{font-size:16px}
+  .video-out video{width:100%;height:auto;border-radius:12px;background:#0F1117;display:block}
+  input[type=file]{display:none}
+  .section{margin-top:22px}
+  .sec-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .sec-head p{margin:0;color:var(--muted);line-height:1.5;max-width:760px;font-size:15px}
+  .vid-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:16px;align-items:start}
+  .vid-grid>*{min-width:0}
+  @media(max-width:860px){.vid-grid{grid-template-columns:1fr}}
+  .vid-screen{background:#0F1117;border-radius:14px;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative;width:100%;max-width:100%}
+  .vid-screen video{width:100%;height:auto;max-height:52vh;display:block;background:#0F1117}
+  .vid-none{color:#B9BECB;text-align:center;padding:28px 20px;line-height:1.5;font-size:15px;max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
+  .done-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  @media(max-width:640px){.done-grid{grid-template-columns:1fr}}
+  .done-item{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;line-height:1.45}
+  .done-item b{display:block;font-size:15px;margin-bottom:2px}
+  .done-item span{font-size:13.5px;color:var(--muted)}
+  .honest{margin:14px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.6}
+  .vid-none .big{font-size:40px;display:block;margin-bottom:6px}
+  .ctl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ctl-row .btn{flex:1;min-width:132px;font-size:14px;padding:10px 12px}
+  .trim-line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .trim-val{font-weight:700;font-size:14px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+  .tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:15px}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  @media(max-width:860px){.cat-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.cat-grid{grid-template-columns:1fr}}
+  .cat-card{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px;cursor:pointer;line-height:1.4;display:flex;flex-direction:column;gap:4px}
+  .cat-card:active{transform:scale(.98)}
+  .cat-card.selected{border-color:var(--accent);outline:3px solid rgba(255,77,46,.22)}
+  .cat-card .ic{font-size:26px;line-height:1}
+  .cat-card b{font-size:15.5px}
+  .cat-card .sub{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .cat-card span.desc{font-size:13px;color:var(--muted)}
+  .prompt-box{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+  .prompt-box label{font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+  .frame-note{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="appname">DIGITAL FREEDOM</div>
+    <h1>Photo to movie, video to photo — <em>all in one place.</em></h1>
+    <p>Add a picture and tell it what to do, cut a frame out of any video and bring it to life, copy a video’s motion onto your photo, or tap a ready-made look from the catalog. Plug &amp; play — no login, no credits.</p>
+  </section>
+
+  <div class="steps" aria-label="How it works">
+    <div class="step"><b>1 · Add</b><span>A photo — or grab one from a video below.</span></div>
+    <div class="step"><b>2 · Pick a look</b><span>Tap a catalog card: wardrobe, photo style, animation, face.</span></div>
+    <div class="step"><b>3 · Tell it to move</b><span>Type it, tap a motion prompt, write a script, or capture motion from a video.</span></div>
+    <div class="step"><b>4 · Make the video</b><span>Press “Make my video” and download the real file.</span></div>
+  </div>
+
+  <nav class="jump" aria-label="Jump to a tool">
+    <a href="#studio">▶ Live studio</a>
+    <a href="#video-studio">🎞️ Video to photo &amp; motion capture</a>
+    <a href="#catalog">🗂️ Catalog — looks &amp; prompts</a>
+    <a href="#all-set">✅ You're all set</a>
+  </nav>
+
+  <div class="layout" id="studio">
+    <section class="card" aria-label="Live stage">
+      <div class="stage-head">
+        <strong>▶ &nbsp;YOUR LIVE VIDEO</strong>
+        <span class="badge" id="liveBadge">Waiting for a photo</span>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="stage" width="900" height="900"></canvas>
+        <div class="empty" id="emptyState">
+          <div class="big">🖼️</div>
+          <strong style="font-size:19px">No photo yet</strong>
+          <p>Add a photo using the controls, or grab a frame from a video below — then press “Make it come alive.”</p>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <button class="btn primary" id="playBtn" disabled>▶ Make it come alive</button>
+        <button class="btn" id="pauseBtn" disabled>⏸ Pause</button>
+        <button class="btn" id="resetBtn" disabled>↺ Reset</button>
+      </div>
+      <div class="stage-foot video-bar" style="border-top:1px solid var(--line)">
+        <div class="len-row">
+          <span class="len-label">Video length</span>
+          <div class="chips" id="lenChips">
+            <button class="chip" data-len="3">3 sec</button>
+            <button class="chip active" data-len="5">5 sec</button>
+            <button class="chip" data-len="10">10 sec</button>
+          </div>
+        </div>
+        <button class="btn teal big-video" id="recordBtn" disabled>🎬 Make my video</button>
+        <span class="hint" id="recordHint" style="margin:0;align-self:center">One tap records the live motion and saves a real video file.</span>
+        <div class="progress" id="recProgress" hidden><div id="recBar"></div></div>
+      </div>
+      <div class="video-out" id="videoOut" hidden>
+        <strong>🎬 Your video is ready</strong>
+        <video id="outVideo" controls playsinline></video>
+        <a class="btn teal" id="downloadVideo" href="#" download="digital-freedom-video.webm">⬇ Download video</a>
+      </div>
+    </section>
+
+    <section class="card panel" aria-label="Controls">
+      <h2>1. Add your pic</h2>
+      <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Add a photo">
+        <strong>Tap to add a photo</strong>
+        <span>or drag &amp; drop it here — JPG, PNG, WebP</span>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" />
+
+      <label>Framing — full body &amp; sizes</label>
+      <div class="chips" id="frameChips">
+        <button class="chip active" data-frame="original">🖼️ Original</button>
+        <button class="chip" data-frame="fullbody">🧍 Full body</button>
+        <button class="chip" data-frame="portrait">📱 Portrait 9:16</button>
+        <button class="chip" data-frame="square">⬜ Square</button>
+      </div>
+      <p class="frame-note" id="frameNote">Original keeps your photo’s own shape. Full body fits the whole person in frame with a soft blurred backdrop — nothing gets cropped off.</p>
+
+      <label for="command">2. Tell it what to do</label>
+      <textarea id="command" placeholder="Try: dance and jump, spin around, breathe and blink, float with rain falling…">breathe, sway gently and smile — come alive</textarea>
+      <div class="detected" id="detected"><span class="tag none">Type above — I’ll pick out the moves</span></div>
+
+      <label for="script">3. Write your script</label>
+      <textarea id="script" placeholder="One line per moment — what happens, or what they say:&#10;She waves and says hello&#10;Then she jumps up laughing&#10;She spins around&#10;Rain starts to fall"></textarea>
+      <div class="detected" id="scriptInfo"><span class="tag none">No script yet — one line per moment</span></div>
+      <p class="hint" style="margin-top:8px">One line per moment. Each line shows as a caption on the video at its moment, and the picture moves to match that line’s words. Every line gets an equal share of the video length (3, 5 or 10 seconds). Leave it empty and the movie follows step 2.</p>
+
+      <label>Quick moves — tap to add</label>
+      <div class="chips" id="chips"></div>
+
+      <label>Try a full idea</label>
+      <div class="examples">
+        <button class="example" data-text="dance fast, bounce and spin, confetti falling, party energy"><b>🎉 Party dance</b><span>Dance, bounce, spin + confetti</span></button>
+        <button class="example" data-text="breathe slowly, blink, sway gently, hair swaying, calm and alive"><b>🌿 Calm &amp; alive</b><span>Breathing, blinking, gentle sway</span></button>
+        <button class="example" data-text="jump up and down laughing, wave, zoom in closer"><b>😄 Joyful jump</b><span>Jump, wave, zoom in close</span></button>
+        <button class="example" data-text="float up and down, rain falling, sparkles around"><b>✨ Dreamy float</b><span>Float, rain + sparkles</span></button>
+      </div>
+
+      <label>How it moves</label>
+      <div class="sliders">
+        <div><label for="speed">Speed <span id="speedVal">1.0×</span></label><input type="range" id="speed" min="0.3" max="2.5" step="0.1" value="1"></div>
+        <div><label for="amount">Movement <span id="amountVal">100%</span></label><input type="range" id="amount" min="20" max="180" step="10" value="100"></div>
+      </div>
+
+      <div class="status" id="status">Add a photo to get started — or grab one from a video below.</div>
+      <p class="hint">How it works: your words are turned into real motion right here in the page — bouncing, spinning, breathing and slice-warp swaying are drawn live on the picture itself. Nothing is uploaded anywhere.</p>
+    </section>
+  </div>
+
+  <div class="section" id="video-studio">
+    <section class="sec-card">
+      <div class="sec-head">
+        <h2>🎞️ Video to photo &amp; motion capture</h2>
+        <p>Put in any video: play it, cut the part you want, grab the perfect moment as a photo, then bring that photo to life up top. Or turn on motion capture and your photo copies how the video moves — its bounce, sway and energy, live.</p>
+      </div>
+      <div class="vid-grid">
+        <div>
+          <div class="drop" id="vidDrop" role="button" tabindex="0" aria-label="Add a video">
+            <strong>Tap to add a video</strong>
+            <span>MP4, WebM, MOV — it plays right here, nothing is uploaded</span>
+          </div>
+          <input type="file" id="videoInput" accept="video/*" />
+          <div class="vid-screen" style="margin-top:12px">
+            <video id="refVideo" controls playsinline loop hidden></video>
+            <div class="vid-none" id="vidNone"><span class="big">🎬</span>No video yet.<br>Add one and it plays here with full controls.</div>
+          </div>
+          <label for="vidSeek" style="font-weight:700;font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);display:block;margin:14px 0 4px">Scrub the video</label>
+          <input type="range" id="vidSeek" min="0" max="1000" value="0" disabled />
+          <div class="trim-line">
+            <span class="trim-val" id="vidTime">0.0s / 0.0s</span>
+            <span class="trim-val" id="trimVal">✂️ Cut: whole video</span>
+          </div>
+        </div>
+        <div>
+          <div class="ctl-row" style="margin-top:0">
+            <button class="btn" id="setStartBtn" disabled>⏮ Set cut start here</button>
+            <button class="btn" id="setEndBtn" disabled>⏭ Set cut end here</button>
+          </div>
+          <div class="ctl-row">
+            <button class="btn" id="loopTrimBtn" disabled>🔁 Loop just the cut</button>
+            <button class="btn" id="clearTrimBtn" disabled>↺ Clear cut</button>
+          </div>
+          <div class="ctl-row">
+            <button class="btn primary" id="grabBtn" disabled style="flex:1">📸 Grab this frame as my pic</button>
+          </div>
+          <div class="ctl-row">
+            <button class="btn" id="dlFrameBtn" disabled>⬇ Download this frame (PNG)</button>
+            <button class="btn darkbtn" id="dlCutBtn" disabled>⬇ Download the cut (video)</button>
+          </div>
+          <div class="ctl-row">
+            <button class="btn teal" id="captureBtn" disabled>🕺 Motion capture: OFF</button>
+          </div>
+          <div class="detected" id="captureInfo"><span class="tag none">Motion capture copies the video’s movement onto your photo, live</span></div>
+          <div class="status" id="vidStatus">Add a video to cut it, grab a photo from it, or capture its motion.</div>
+          <p class="hint">Cutting: play or scrub to a moment, tap “Set cut start,” find the end, tap “Set cut end,” then loop just that part — or tap “Download the cut” and the section is saved as a real video file (it plays through once while it records; with no cut set, the whole video is saved). “Grab this frame” sends that exact moment up to the live studio as your pic — ready to move, restyle and record. Motion capture watches the playing video frame by frame and moves your photo with the same pushes and bounces.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section" id="catalog">
+    <section class="sec-card">
+      <div class="sec-head">
+        <h2>🗂️ Catalog — tap a card, it just works</h2>
+        <p>Plug &amp; play looks and prompts, sorted into categories. A wardrobe, photo-style or transform card changes the live preview’s look right away <em>and</em> writes the full generation prompt for that change in the box below — copy it into any AI video or image engine (Veo, Luma, Kling, Hailuo…) for the full swap. A motion card sets your photo moving with those exact words.</p>
+      </div>
+      <div class="tabs" id="catTabs" role="tablist">
+        <button class="tab active" data-cat="wardrobe">👗 Wardrobe</button>
+        <button class="tab" data-cat="photo">📷 Photo styles</button>
+        <button class="tab" data-cat="transform">✨ Face &amp; animation</button>
+        <button class="tab" data-cat="motion">🕺 Motion prompts</button>
+      </div>
+      <div class="detected" id="catInfo"><span class="tag">👗 Wardrobe — swimwear, glamour, trendy &amp; sleepwear</span></div>
+      <div class="cat-grid" id="catGrid"></div>
+      <button class="btn" id="clearLookBtn" style="margin-top:12px">↺ Clear look — back to the plain photo</button>
+
+      <div class="prompt-box">
+        <label for="genPrompt">Generation prompt — written for you when you tap a card</label>
+        <textarea id="genPrompt" class="small" placeholder="Tap any catalog card and the full prompt appears here — for a clothes swap, a face change, an animation style, or exactly how the person should move."></textarea>
+        <div class="ctl-row">
+          <button class="btn darkbtn" id="copyPromptBtn">📋 Copy prompt</button>
+          <button class="btn teal" id="promptToMotionBtn">▶ Use this prompt as my motion</button>
+        </div>
+        <div class="detected" id="copyInfo"><span class="tag none">The prompt is yours — paste it into any engine, or run it here as motion</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section" id="all-set">
+    <section class="sec-card">
+      <div class="sec-head">
+        <h2>✅ You're all set — everything is in</h2>
+        <p>Digital Freedom is finished and ready to use. Here's everything it does, in one place:</p>
+      </div>
+      <div class="done-grid">
+        <div class="done-item"><b>📸 Photo to movie</b><span>Add any photo, type what it should do — dance, jump, spin, wave, breathe, blink, float, rain, snow, confetti — or write a script, one line per moment with captions, then record a real 3, 5 or 10-second video and download it.</span></div>
+        <div class="done-item"><b>🎞️ Video to photo</b><span>Add any video, scrub to the perfect moment, set a cut start and end, loop just that part, download the cut as a video, grab any frame as your pic, or save the frame as a PNG photo.</span></div>
+        <div class="done-item"><b>🕺 Motion capture</b><span>Turn it on, play a video, and your photo copies the video's movement — its pushes, bounces and sway — live, frame by frame.</span></div>
+        <div class="done-item"><b>🗂️ 44-card catalog</b><span>Wardrobe (swimwear, glamour, trendy, sleepwear), 8 photo styles, face changes and animation looks, and 12 motion prompts. Tap a card and it runs — plus every card writes a full generation prompt you can copy into Veo, Luma, Kling, Hailuo or any engine.</span></div>
+        <div class="done-item"><b>🧍 Full body &amp; framing</b><span>Original, Full body, Portrait 9:16 and Square — the whole person always fits in frame, nothing cropped off.</span></div>
+        <div class="done-item"><b>🔓 Plug &amp; play</b><span>No login, no credits, no accounts. Your photos and videos never leave this page — everything happens right here on your device.</span></div>
+      </div>
+      <ul class="honest">
+        <li><strong>What's real in-app:</strong> the live motion, slice-warp breathing and swaying, particles, script captions, video cutting and frame grabs, and the recorded video files are all genuinely made here.</li>
+        <li><strong>Wardrobe &amp; face cards</strong> preview the look's color and light on your photo in-app; the full outfit or face swap itself is done by pasting the written prompt into an AI engine — the prompt is ready for you on every card.</li>
+        <li><strong>Motion capture</strong> copies a video's movement direction and energy onto your photo — it isn't exact pose-by-pose tracking of the person in the video.</li>
+        <li><strong>Video format</strong> is MP4 where your browser supports it, WebM otherwise — the download button always gives you the real file.</li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="foot-note">Faces stay facing forward by default — the motion moves the whole picture and warps it in slices, so the person breathes, sways and turns instead of just sliding around. Wardrobe and face cards preview the look’s color and light on your photo in-app; the written prompt carries the full outfit or face swap to an AI engine.</p>
+</div>
+
+<script>
+(function(){
+  var canvas=document.getElementById('stage'), ctx=canvas.getContext('2d');
+  var fileInput=document.getElementById('fileInput'), dropZone=document.getElementById('dropZone');
+  var commandEl=document.getElementById('command'), detectedEl=document.getElementById('detected');
+  var scriptEl=document.getElementById('script'), scriptInfoEl=document.getElementById('scriptInfo');
+  var playBtn=document.getElementById('playBtn'), pauseBtn=document.getElementById('pauseBtn'), resetBtn=document.getElementById('resetBtn');
+  var recordBtn=document.getElementById('recordBtn'), recordHint=document.getElementById('recordHint');
+  var recProgress=document.getElementById('recProgress'), recBar=document.getElementById('recBar');
+  var videoOut=document.getElementById('videoOut'), outVideo=document.getElementById('outVideo'), downloadVideo=document.getElementById('downloadVideo');
+  var recLen=5;
+  var liveBadge=document.getElementById('liveBadge'), statusEl=document.getElementById('status'), emptyEl=document.getElementById('emptyState');
+  var speedEl=document.getElementById('speed'), amountEl=document.getElementById('amount');
+  var genPromptEl=document.getElementById('genPrompt'), copyInfoEl=document.getElementById('copyInfo');
+  var img=null, imgURL=null, playing=false, raf=null, startTime=0, pauseOffset=0, lastT=0;
+  var effects=new Set();
+  var particles=[], particleType=null;
+  var curLineIdx=-1;
+  var framing='original', lookFilter='', lookName='';
+  // Motion capture state
+  var captureOn=false, capDX=0, capDY=0, capEnergy=0, capLastSample=0, capPrev=null;
+  var capCanvas=document.createElement('canvas'); capCanvas.width=64; capCanvas.height=64;
+  var capCtx=capCanvas.getContext('2d',{willReadFrequently:true});
+
+  var CHIPS=[
+    {label:'💃 Dance', word:'dance'}, {label:'⬆️ Jump', word:'jump'}, {label:'🌀 Spin', word:'spin around'},
+    {label:'👋 Wave', word:'wave'}, {label:'🫁 Breathe', word:'breathe'}, {label:'👀 Blink', word:'blink'},
+    {label:'🎈 Float', word:'float'}, {label:'↔️ Sway', word:'sway'}, {label:'🔍 Zoom in', word:'zoom in'},
+    {label:'🏀 Bounce', word:'bounce'}, {label:'🌧️ Rain', word:'rain falling'}, {label:'❄️ Snow', word:'snow falling'},
+    {label:'🎊 Confetti', word:'confetti'}, {label:'✨ Sparkles', word:'sparkles'}, {label:'📳 Shake', word:'shake'},
+    {label:'🚶 Walk', word:'walk forward, sway'}, {label:'💋 Blow a kiss', word:'wave and smile'}, {label:'💃 Hair flip', word:'hair swaying, spin'}
+  ];
+  var chipsWrap=document.getElementById('chips');
+  CHIPS.forEach(function(c){
+    var b=document.createElement('button'); b.className='chip'; b.textContent=c.label;
+    b.addEventListener('click',function(){
+      var cur=commandEl.value.trim();
+      if(cur && !cur.toLowerCase().includes(c.word)) commandEl.value=cur+', '+c.word;
+      else if(!cur) commandEl.value=c.word;
+      parse(); if(img && !playing) startPlay();
+    });
+    chipsWrap.appendChild(b);
+  });
+  document.querySelectorAll('.example').forEach(function(b){
+    b.addEventListener('click',function(){ commandEl.value=b.getAttribute('data-text'); parse(); if(img && !playing) startPlay(); });
+  });
+
+  var RULES=[
+    ['dance',/danc/],['jump',/jump|hop|leap/],['spin',/spin|rotate|turn around|twirl|strut/],
+    ['wave',/wave|waving|hello|kiss/],['breathe',/breath|alive|come alive/],['blink',/blink/],
+    ['float',/float|fly|hover|drift/],['sway',/sway|walk|runway/],['zoom',/zoom|closer|close up/],
+    ['bounce',/bounc|cheer|celebrat/],['rain',/rain/],['snow',/snow/],['confetti',/confetti|party/],
+    ['sparkles',/sparkle|glitter|magic|star/],['shake',/shake|wiggle|shiver/],
+    ['smile',/smile|laugh|happy|joy/],['hairSway',/hair|clothes swaying/]
+  ];
+  var LABELS={dance:'Dance',jump:'Jump',spin:'Spin',wave:'Wave',breathe:'Breathe / Alive',blink:'Blink',float:'Float',sway:'Sway',zoom:'Zoom in',bounce:'Bounce',rain:'Rain',snow:'Snow',confetti:'Confetti',sparkles:'Sparkles',shake:'Shake',smile:'Smile energy',hairSway:'Hair & clothes sway'};
+
+  function effectsFor(text){
+    var set=new Set(); var low=text.toLowerCase();
+    RULES.forEach(function(r){ if(r[1].test(low)) set.add(r[0]); });
+    if(set.size===0 && low.trim()){ set.add('breathe'); set.add('sway'); }
+    return set;
+  }
+  function applyParticleType(){
+    particleType = effects.has('confetti')?'confetti': effects.has('rain')?'rain': effects.has('snow')?'snow': effects.has('sparkles')?'sparkles': null;
+    initParticles();
+  }
+  function scriptLines(){
+    return scriptEl.value.split('\n').map(function(s){return s.trim();}).filter(function(s){return s.length>0;});
+  }
+  function scriptActive(){ return scriptLines().length>0; }
+  function fmtDur(v){ return (Math.round(v*10)/10)+'s'; }
+  function updateScriptInfo(){
+    var ls=scriptLines();
+    if(!ls.length){ scriptInfoEl.innerHTML='<span class="tag none">No script yet — one line per moment</span>'; return; }
+    scriptInfoEl.innerHTML='';
+    var s=document.createElement('span'); s.className='tag';
+    s.textContent='🎬 '+ls.length+(ls.length===1?' line':' lines')+' · each gets '+fmtDur(recLen/ls.length)+' of the '+recLen+'s video';
+    scriptInfoEl.appendChild(s);
+  }
+  function parse(){
+    if(scriptActive()){
+      curLineIdx=-1;
+      effects=effectsFor(scriptLines()[0]);
+      applyParticleType();
+      detectedEl.innerHTML='';
+      var s=document.createElement('span'); s.className='tag';
+      var n=scriptLines().length;
+      s.textContent='🎬 Script mode — your '+n+(n===1?' line runs':' lines run')+' the movie';
+      detectedEl.appendChild(s);
+      updateScriptInfo(); updateStatus(); return;
+    }
+    effects=effectsFor(commandEl.value);
+    applyParticleType();
+    if(effects.size===0){ detectedEl.innerHTML='<span class="tag none">Type above — I\u2019ll pick out the moves</span>'; }
+    else{ detectedEl.innerHTML=''; effects.forEach(function(e){ var s=document.createElement('span'); s.className='tag'; s.textContent='✓ '+LABELS[e]; detectedEl.appendChild(s); }); }
+    updateScriptInfo(); updateStatus();
+  }
+  function updateStatus(){
+    if(!img){ statusEl.textContent='Add a photo to get started — or grab one from a video below.'; return; }
+    var ls=scriptLines();
+    var lookTxt = lookName ? ' · Look: '+lookName : '';
+    if(ls.length){
+      statusEl.textContent=(playing?'Playing your script: ':'Script ready: ')+ls.length+(ls.length===1?' line':' lines')+' — each line gets '+fmtDur(recLen/ls.length)+' of your '+recLen+'s video, shown as a caption while it plays.'+lookTxt;
+      return;
+    }
+    if(effects.size===0){ statusEl.textContent='Photo ready. Tell it what to do, then press “Make it come alive.”'+lookTxt; return; }
+    var names=[]; effects.forEach(function(e){names.push(LABELS[e]);});
+    statusEl.textContent=(playing?'Now playing: ':'Ready to play: ')+names.join(' • ')+lookTxt+(captureOn?' · 🕺 Motion capture ON':'');
+  }
+
+  // --- Framing ---
+  var FRAME_NOTES={
+    original:'Original keeps your photo’s own shape.',
+    fullbody:'Full body: the whole person fits in a tall frame with a soft blurred backdrop — head to toe, nothing cropped.',
+    portrait:'Portrait 9:16: tall phone-video frame, whole photo fitted inside with a blurred backdrop.',
+    square:'Square: 1:1 frame for posts, whole photo fitted inside with a blurred backdrop.'
+  };
+  function canvasSizeFor(){
+    if(!img) return {w:900,h:900};
+    if(framing==='fullbody') return {w:900,h:1500};
+    if(framing==='portrait') return {w:900,h:1600};
+    if(framing==='square') return {w:1000,h:1000};
+    var max=1080, scale=Math.min(1, max/Math.max(img.naturalWidth, img.naturalHeight));
+    return {w:Math.round(img.naturalWidth*scale), h:Math.round(img.naturalHeight*scale)};
+  }
+  function applyFraming(){
+    if(!img) return;
+    var s=canvasSizeFor(); canvas.width=s.w; canvas.height=s.h;
+    document.getElementById('frameNote').textContent=FRAME_NOTES[framing];
+    drawFrame(lastT||0);
+  }
+  document.querySelectorAll('#frameChips .chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('#frameChips .chip').forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active'); framing=c.getAttribute('data-frame'); applyFraming();
+    });
+  });
+  function destRect(){
+    var W=canvas.width,H=canvas.height;
+    if(framing==='original'||!img) return {x:0,y:0,w:W,h:H};
+    var sc=Math.min(W/img.naturalWidth, H/img.naturalHeight);
+    var w=img.naturalWidth*sc, h=img.naturalHeight*sc;
+    return {x:(W-w)/2, y:(H-h)/2, w:w, h:h};
+  }
+
+  // --- Photo loading (shared by upload and video-frame grab) ---
+  function setImage(im){
+    img=im;
+    var s=canvasSizeFor(); canvas.width=s.w; canvas.height=s.h;
+    emptyEl.style.display='none';
+    dropZone.querySelector('strong').textContent='✓ Photo added — tap to change it';
+    dropZone.querySelector('span').textContent='Pick a different photo any time — JPG, PNG, WebP';
+    [playBtn,pauseBtn,resetBtn,recordBtn].forEach(function(b){b.disabled=false;});
+    liveBadge.textContent='Photo ready'; parse(); drawFrame(0); startPlay();
+  }
+  function loadFile(file){
+    if(!file || !file.type.startsWith('image/')){ statusEl.textContent='That wasn’t a picture — try a JPG or PNG.'; return; }
+    if(imgURL) URL.revokeObjectURL(imgURL);
+    imgURL=URL.createObjectURL(file);
+    var im=new Image();
+    im.onload=function(){ setImage(im); };
+    im.src=imgURL;
+  }
+  dropZone.addEventListener('click',function(){fileInput.click();});
+  dropZone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+  fileInput.addEventListener('change',function(){ if(fileInput.files[0]) loadFile(fileInput.files[0]); });
+  ['dragover','dragenter'].forEach(function(ev){ dropZone.addEventListener(ev,function(e){e.preventDefault();dropZone.classList.add('drag');}); });
+  ['dragleave','drop'].forEach(function(ev){ dropZone.addEventListener(ev,function(e){e.preventDefault();dropZone.classList.remove('drag');}); });
+  dropZone.addEventListener('drop',function(e){ var f=e.dataTransfer.files[0]; if(f) loadFile(f); });
+  document.getElementById('canvasWrap').addEventListener('click',function(){ if(!img) fileInput.click(); });
+
+  // --- Particles ---
+  function initParticles(){
+    particles=[];
+    if(!particleType) return;
+    var n = particleType==='rain'?90: particleType==='snow'?70: particleType==='confetti'?60:40;
+    for(var i=0;i<n;i++) particles.push({x:Math.random(),y:Math.random(),s:0.3+Math.random()*0.9,drift:(Math.random()-0.5),rot:Math.random()*6.28,hue:Math.floor(Math.random()*360),ph:Math.random()*6.28});
+  }
+  function drawParticles(t){
+    var W=canvas.width,H=canvas.height;
+    particles.forEach(function(p){
+      if(particleType==='rain'){
+        var y=((p.y + t*0.55*p.s)%1)*H, x=p.x*W + p.drift*10;
+        ctx.strokeStyle='rgba(170,210,255,0.65)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-4,y+22*p.s); ctx.stroke();
+      } else if(particleType==='snow'){
+        var y2=((p.y + t*0.12*p.s)%1)*H, x2=p.x*W + Math.sin(t*1.2+p.ph)*18;
+        ctx.fillStyle='rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(x2,y2,3.5*p.s+1,0,6.29); ctx.fill();
+      } else if(particleType==='confetti'){
+        var y3=((p.y + t*0.28*p.s)%1)*H, x3=p.x*W + Math.sin(t*2+p.ph)*14;
+        ctx.save(); ctx.translate(x3,y3); ctx.rotate(p.rot+t*2*p.s); ctx.fillStyle='hsl('+p.hue+',85%,60%)'; ctx.fillRect(-6*p.s,-3*p.s,12*p.s,6*p.s); ctx.restore();
+      } else if(particleType==='sparkles'){
+        var tw=0.5+0.5*Math.sin(t*3+p.ph); if(tw<0.55) return;
+        var x4=p.x*W, y4=p.y*H, r=(6+8*p.s)*tw;
+        ctx.fillStyle='rgba(255,215,90,'+(0.35+0.5*tw)+')';
+        ctx.beginPath(); ctx.moveTo(x4,y4-r); ctx.lineTo(x4+r*0.28,y4-r*0.28); ctx.lineTo(x4+r,y4); ctx.lineTo(x4+r*0.28,y4+r*0.28); ctx.lineTo(x4,y4+r); ctx.lineTo(x4-r*0.28,y4+r*0.28); ctx.lineTo(x4-r,y4); ctx.lineTo(x4-r*0.28,y4-r*0.28); ctx.closePath(); ctx.fill();
+      }
+    });
+  }
+
+  // --- Captions ---
+  function roundRectPath(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+    ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+    ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+    ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+    ctx.closePath();
+  }
+  function drawCaption(text){
+    var W=canvas.width,H=canvas.height;
+    var fs=Math.max(20, Math.round(W*0.042));
+    ctx.font='700 '+fs+'px "DM Sans", system-ui, sans-serif';
+    var maxW=W*0.86, lines=[], cur='';
+    text.split(/\s+/).forEach(function(w){
+      var test=cur?cur+' '+w:w;
+      if(ctx.measureText(test).width>maxW && cur){ lines.push(cur); cur=w; } else { cur=test; }
+    });
+    if(cur) lines.push(cur);
+    lines=lines.slice(0,3);
+    var lh=fs*1.28, padX=fs*0.7, padY=fs*0.42, textW=0;
+    lines.forEach(function(l){ textW=Math.max(textW,ctx.measureText(l).width); });
+    var bw=Math.min(W*0.94, textW+padX*2), bh=lines.length*lh+padY*2;
+    var bx=(W-bw)/2, by=H-bh-Math.round(H*0.045);
+    ctx.save();
+    ctx.fillStyle='rgba(10,10,14,0.72)';
+    roundRectPath(bx,by,bw,bh,14); ctx.fill();
+    ctx.fillStyle='#FFFFFF'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    lines.forEach(function(l,i){ ctx.fillText(l, W/2, by+padY+lh*(i+0.5)); });
+    ctx.restore();
+  }
+
+  // --- Motion capture sampling: compare video frames, find where the movement is ---
+  var refVideo=document.getElementById('refVideo');
+  function sampleCapture(now){
+    if(!captureOn || !refVideo || refVideo.paused || refVideo.readyState<2) return;
+    if(now-capLastSample<120) return;
+    capLastSample=now;
+    try{
+      capCtx.drawImage(refVideo,0,0,64,64);
+      var d=capCtx.getImageData(0,0,64,64).data;
+      if(capPrev && capPrev.length===d.length){
+        var sx=0, sy=0, sw=0, tot=0, i, x, y, diff;
+        for(var py=0; py<64; py+=2){
+          for(var px=0; px<64; px+=2){
+            i=(py*64+px)*4;
+            diff=Math.abs(d[i]-capPrev[i])+Math.abs(d[i+1]-capPrev[i+1])+Math.abs(d[i+2]-capPrev[i+2]);
+            if(diff>60){ sx+=px*diff; sy+=py*diff; sw+=diff; }
+            tot+=diff;
+          }
+        }
+        capEnergy=Math.min(1,(tot/(32*32*3*255))*14);
+        if(sw>0){
+          var tx2=((sx/sw)-32)/32, ty2=((sy/sw)-32)/32;
+          capDX=capDX*0.6+tx2*0.4; capDY=capDY*0.6+ty2*0.4;
+        } else { capDX*=0.8; capDY*=0.8; }
+      }
+      capPrev=Uint8ClampedArray.from(d);
+    }catch(e){ /* some videos block pixel reads; capture just idles */ }
+  }
+
+  // --- Animation ---
+  function drawFrame(t){
+    if(!img) return;
+    var W=canvas.width,H=canvas.height, amt=parseFloat(amountEl.value)/100;
+    ctx.filter='none';
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#0F1117'; ctx.fillRect(0,0,W,H);
+    var scale=1, rot=0, tx=0, ty=0, scaleY=1;
+    var lines=scriptActive()?scriptLines():null, lineIdx=-1;
+    if(lines){
+      var lineDur=recLen/lines.length;
+      lineIdx=Math.floor((t%recLen)/lineDur)%lines.length;
+      if(lineIdx!==curLineIdx){
+        curLineIdx=lineIdx;
+        effects=effectsFor(lines[lineIdx]);
+        applyParticleType();
+      }
+    }
+    if(effects.has('bounce')||effects.has('dance')) ty -= Math.abs(Math.sin(t*(effects.has('dance')?5:3.2)))*H*0.045*amt;
+    if(effects.has('jump')) ty -= Math.abs(Math.sin(t*3.6))*H*0.13*amt;
+    if(effects.has('float')) ty += Math.sin(t*1.4)*H*0.035*amt;
+    if(effects.has('sway')||effects.has('dance')) rot += Math.sin(t*(effects.has('dance')?2.6:1.3))*0.045*amt;
+    if(effects.has('spin')) rot += (t*1.1)%(Math.PI*2);
+    if(effects.has('shake')) tx += Math.sin(t*28)*W*0.008*amt;
+    if(effects.has('zoom')){ var ph=(t*0.35)%1; scale += ph*0.32*amt; }
+    if(effects.has('breathe')){ scale += Math.sin(t*1.8)*0.012*amt; scaleY += Math.sin(t*1.8)*0.02*amt; }
+    if(effects.has('smile')){ scale += Math.abs(Math.sin(t*2.2))*0.015*amt; ty -= Math.abs(Math.sin(t*2.2))*H*0.008*amt; }
+    if(effects.has('blink')){ var cyc=t%3.2; if(cyc<0.14) scaleY*=0.985; }
+    if(captureOn){
+      tx += capDX*W*0.055*amt;
+      ty += capDY*H*0.055*amt - capEnergy*H*0.012*amt*Math.abs(Math.sin(t*4));
+      rot += capDX*0.03*amt;
+    }
+
+    var R=destRect();
+    // Blurred backdrop when the photo is fitted inside a taller/square frame
+    if(framing!=='original'){
+      ctx.save();
+      try{ ctx.filter='blur(16px) brightness(0.5) saturate(1.25)'; }catch(e){}
+      var bs=Math.max(W/img.naturalWidth, H/img.naturalHeight)*1.15;
+      ctx.drawImage(img,(W-img.naturalWidth*bs)/2,(H-img.naturalHeight*bs)/2,img.naturalWidth*bs,img.naturalHeight*bs);
+      ctx.restore(); ctx.filter='none';
+    }
+
+    ctx.save();
+    ctx.translate(W/2+tx,H/2+ty); ctx.rotate(rot); ctx.scale(scale,scale*scaleY); ctx.translate(-W/2,-H/2);
+    try{ ctx.filter=lookFilter||'none'; }catch(e){}
+    var useWarp = effects.has('wave')||effects.has('breathe')||effects.has('hairSway')||effects.has('dance');
+    if(useWarp){
+      var strip=14, waveAmp = effects.has('wave')? W*0.018*amt : W*0.006*amt;
+      var hairAmp = effects.has('hairSway')? W*0.010*amt : 0;
+      var ratio=img.naturalHeight/R.h;
+      for(var yy=0; yy<R.h; yy+=strip){
+        var prog=yy/R.h;
+        var off=Math.sin(t*3 + yy*0.018)*waveAmp + Math.sin(t*2.1 + yy*0.03)*hairAmp*prog + Math.sin(t*1.8)*2*prog*amt*(effects.has('breathe')?1:0);
+        ctx.drawImage(img, 0, yy*ratio, img.naturalWidth, strip*ratio+1, R.x+off, R.y+yy, R.w, strip+1);
+      }
+    } else {
+      ctx.drawImage(img, R.x, R.y, R.w, R.h);
+    }
+    ctx.restore(); ctx.filter='none';
+    drawParticles(t);
+    if(lines && lineIdx>=0) drawCaption(lines[lineIdx]);
+  }
+  function loop(now){
+    if(!playing) return;
+    sampleCapture(now);
+    var t=((now-startTime)/1000)*parseFloat(speedEl.value)+pauseOffset; lastT=t;
+    drawFrame(t);
+    raf=requestAnimationFrame(loop);
+  }
+  function startPlay(){
+    if(!img) return;
+    parse(); playing=true;
+    startTime=performance.now();
+    liveBadge.textContent='● LIVE — playing'; liveBadge.classList.add('live');
+    playBtn.textContent='↻ Replay from start'; pauseBtn.textContent='⏸ Pause'; updateStatus();
+    cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
+  }
+  function pausePlay(){
+    playing=false; cancelAnimationFrame(raf); pauseOffset=lastT;
+    liveBadge.textContent='Paused'; liveBadge.classList.remove('live');
+    pauseBtn.textContent='▶ Resume'; updateStatus();
+  }
+  playBtn.addEventListener('click',function(){ lastT=0; pauseOffset=0; startPlay(); });
+  pauseBtn.addEventListener('click',function(){ if(playing) pausePlay(); else startPlay(); });
+  resetBtn.addEventListener('click',function(){ pausePlay(); lastT=0; pauseOffset=0; drawFrame(0); liveBadge.textContent='Photo ready'; pauseBtn.textContent='▶ Resume'; });
+  commandEl.addEventListener('input',function(){ parse(); });
+  scriptEl.addEventListener('input',function(){ curLineIdx=-1; parse(); if(img && !playing) drawFrame(lastT||0); });
+  speedEl.addEventListener('input',function(){ document.getElementById('speedVal').textContent=parseFloat(speedEl.value).toFixed(1)+'×'; if(playing){ pauseOffset=lastT; startTime=performance.now(); } });
+  amountEl.addEventListener('input',function(){ document.getElementById('amountVal').textContent=amountEl.value+'%'; if(!playing) drawFrame(lastT||0); });
+
+  // --- Make a real video ---
+  document.querySelectorAll('#lenChips .chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('#lenChips .chip').forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active'); recLen=parseInt(c.getAttribute('data-len'),10)||5;
+      parse();
+    });
+  });
+  function pickMime(){
+    if(typeof MediaRecorder==='undefined') return '';
+    var opts=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
+    for(var i=0;i<opts.length;i++){ try{ if(MediaRecorder.isTypeSupported(opts[i])) return opts[i]; }catch(e){} }
+    return '';
+  }
+  var recorder=null, chunks=[], recTimer=null, recStart=0, outURL=null, recDuration=5;
+  function setControlsDuringRec(on){
+    [playBtn,pauseBtn,resetBtn].forEach(function(b){ b.disabled=on ? true : !img; });
+    document.querySelectorAll('#lenChips .chip').forEach(function(c){ c.disabled=on; });
+  }
+  function finishRecUI(){
+    clearInterval(recTimer); recTimer=null;
+    recProgress.hidden=true; recBar.style.width='0%';
+    recordBtn.textContent='🎬 Make my video'; recordBtn.classList.remove('recording');
+    setControlsDuringRec(false);
+  }
+  recordBtn.addEventListener('click',function(){
+    if(recorder && recorder.state==='recording'){ recorder.stop(); return; }
+    if(!img) return;
+    var mime=pickMime();
+    if(!mime){ recordHint.textContent='Video recording isn’t supported in this browser — try Chrome, Edge, or Safari 14.1+.'; return; }
+    recDuration = scriptActive() ? recLen/(parseFloat(speedEl.value)||1) : recLen;
+    lastT=0; pauseOffset=0; startPlay();
+    try{
+      var stream=canvas.captureStream(30);
+      chunks=[]; recorder=new MediaRecorder(stream,{mimeType:mime, videoBitsPerSecond:6000000});
+      recorder.ondataavailable=function(e){ if(e.data.size) chunks.push(e.data); };
+      recorder.onstop=function(){
+        var type=mime.split(';')[0];
+        var ext = type==='video/mp4' ? 'mp4' : 'webm';
+        var blob=new Blob(chunks,{type:type});
+        if(outURL) URL.revokeObjectURL(outURL);
+        outURL=URL.createObjectURL(blob);
+        outVideo.src=outURL;
+        downloadVideo.href=outURL;
+        downloadVideo.setAttribute('download','digital-freedom-video.'+ext);
+        videoOut.hidden=false;
+        finishRecUI();
+        recordHint.textContent='Done — your video is below, ready to watch and download.';
+        videoOut.scrollIntoView({behavior:'smooth',block:'nearest'});
+      };
+      recorder.start(200);
+      setControlsDuringRec(true);
+      recordBtn.disabled=false;
+      recordBtn.textContent='■ Stop & finish video'; recordBtn.classList.add('recording');
+      recordHint.textContent=scriptActive()?'Recording your scripted movie…':'Recording your video…';
+      recProgress.hidden=false; recStart=performance.now();
+      recTimer=setInterval(function(){
+        var el=(performance.now()-recStart)/1000;
+        recBar.style.width=Math.min(100,(el/recDuration)*100)+'%';
+        var left=Math.max(0,Math.ceil(recDuration-el));
+        recordHint.textContent=(scriptActive()?'Recording your scripted movie… ':'Recording your video… ')+left+'s left';
+        if(el>=recDuration && recorder && recorder.state==='recording') recorder.stop();
+      },120);
+    }catch(err){ finishRecUI(); recordHint.textContent='Recording isn’t supported in this browser.'; }
+  });
+
+  // ============ VIDEO STUDIO: cut, grab a photo, motion capture ============
+  var videoInput=document.getElementById('videoInput'), vidDrop=document.getElementById('vidDrop');
+  var vidNone=document.getElementById('vidNone'), vidSeek=document.getElementById('vidSeek');
+  var vidTime=document.getElementById('vidTime'), trimVal=document.getElementById('trimVal'), vidStatus=document.getElementById('vidStatus');
+  var setStartBtn=document.getElementById('setStartBtn'), setEndBtn=document.getElementById('setEndBtn');
+  var loopTrimBtn=document.getElementById('loopTrimBtn'), clearTrimBtn=document.getElementById('clearTrimBtn');
+  var grabBtn=document.getElementById('grabBtn'), dlFrameBtn=document.getElementById('dlFrameBtn'), captureBtn=document.getElementById('captureBtn');
+  var dlCutBtn=document.getElementById('dlCutBtn');
+  var captureInfo=document.getElementById('captureInfo');
+  var refURL=null, trimStart=null, trimEnd=null, loopTrim=false, hasVideo=false;
+  function fmtT(v){ return (Math.round((v||0)*10)/10)+'s'; }
+  function updateTrimLabel(){
+    if(trimStart===null && trimEnd===null){ trimVal.textContent='✂️ Cut: whole video'; return; }
+    var a=trimStart===null?0:trimStart, b=trimEnd===null?(refVideo.duration||0):trimEnd;
+    trimVal.textContent='✂️ Cut: '+fmtT(a)+' → '+fmtT(b)+' ('+fmtT(Math.max(0,b-a))+' long)';
+  }
+  function loadVideoFile(file){
+    if(!file || !file.type.startsWith('video/')){ vidStatus.textContent='That wasn’t a video — try an MP4, WebM or MOV.'; return; }
+    if(refURL) URL.revokeObjectURL(refURL);
+    refURL=URL.createObjectURL(file);
+    refVideo.src=refURL; refVideo.hidden=false; vidNone.style.display='none';
+    trimStart=null; trimEnd=null; loopTrim=false; loopTrimBtn.classList.remove('on'); capPrev=null;
+    hasVideo=true;
+    vidDrop.querySelector('strong').textContent='✓ Video added — tap to change it';
+    vidDrop.querySelector('span').textContent='Pick a different video any time — MP4, WebM, MOV';
+    [setStartBtn,setEndBtn,loopTrimBtn,clearTrimBtn,grabBtn,dlFrameBtn,captureBtn,dlCutBtn].forEach(function(b){b.disabled=false;});
+    vidSeek.disabled=false;
+    vidStatus.textContent='Video loaded. Play it, cut the part you want, grab a frame as your pic, or turn on motion capture.';
+    updateTrimLabel();
+  }
+  vidDrop.addEventListener('click',function(){videoInput.click();});
+  vidDrop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();videoInput.click();}});
+  videoInput.addEventListener('change',function(){ if(videoInput.files[0]) loadVideoFile(videoInput.files[0]); });
+  ['dragover','dragenter'].forEach(function(ev){ vidDrop.addEventListener(ev,function(e){e.preventDefault();vidDrop.classList.add('drag');}); });
+  ['dragleave','drop'].forEach(function(ev){ vidDrop.addEventListener(ev,function(e){e.preventDefault();vidDrop.classList.remove('drag');}); });
+  vidDrop.addEventListener('drop',function(e){ var f=e.dataTransfer.files[0]; if(f) loadVideoFile(f); });
+  refVideo.addEventListener('loadedmetadata',function(){ updateTrimLabel(); vidTime.textContent=fmtT(0)+' / '+fmtT(refVideo.duration); });
+  refVideo.addEventListener('timeupdate',function(){
+    if(refVideo.duration) vidSeek.value=Math.round((refVideo.currentTime/refVideo.duration)*1000);
+    vidTime.textContent=fmtT(refVideo.currentTime)+' / '+fmtT(refVideo.duration);
+    if(loopTrim && trimEnd!==null && refVideo.currentTime>=trimEnd){
+      refVideo.currentTime=(trimStart===null?0:trimStart);
+      refVideo.play();
+    }
+  });
+  vidSeek.addEventListener('input',function(){
+    if(refVideo.duration) refVideo.currentTime=(parseFloat(vidSeek.value)/1000)*refVideo.duration;
+  });
+  setStartBtn.addEventListener('click',function(){
+    trimStart=refVideo.currentTime;
+    if(trimEnd!==null && trimEnd<=trimStart) trimEnd=null;
+    updateTrimLabel(); vidStatus.textContent='Cut starts at '+fmtT(trimStart)+'. Now find the end and tap “Set cut end here.”';
+  });
+  setEndBtn.addEventListener('click',function(){
+    trimEnd=refVideo.currentTime;
+    if(trimStart!==null && trimEnd<=trimStart){ vidStatus.textContent='The end has to come after the start — scrub a little further and try again.'; trimEnd=null; return; }
+    updateTrimLabel(); vidStatus.textContent='Cut set: '+trimVal.textContent.replace('✂️ Cut: ','')+'. Loop it, or grab a frame inside it.';
+  });
+  loopTrimBtn.addEventListener('click',function(){
+    loopTrim=!loopTrim; loopTrimBtn.classList.toggle('on',loopTrim);
+    loopTrimBtn.textContent=loopTrim?'🔁 Looping the cut — tap to stop':'🔁 Loop just the cut';
+    if(loopTrim){ refVideo.currentTime=(trimStart===null?0:trimStart); refVideo.play(); }
+  });
+  clearTrimBtn.addEventListener('click',function(){
+    trimStart=null; trimEnd=null; loopTrim=false; loopTrimBtn.classList.remove('on'); loopTrimBtn.textContent='🔁 Loop just the cut';
+    updateTrimLabel(); vidStatus.textContent='Cut cleared — the whole video is in play again.';
+  });
+  function frameCanvas(){
+    var c=document.createElement('canvas');
+    var vw=refVideo.videoWidth||900, vh=refVideo.videoHeight||900;
+    var sc=Math.min(1, 1080/Math.max(vw,vh));
+    c.width=Math.round(vw*sc); c.height=Math.round(vh*sc);
+    c.getContext('2d').drawImage(refVideo,0,0,c.width,c.height);
+    return c;
+  }
+  grabBtn.addEventListener('click',function(){
+    if(!hasVideo || refVideo.readyState<2){ vidStatus.textContent='Play or scrub the video to the moment you want first.'; return; }
+    try{
+      var url=frameCanvas().toDataURL('image/png');
+      var im=new Image();
+      im.onload=function(){
+        setImage(im);
+        vidStatus.textContent='📸 Got it — that frame is now your pic in the live studio up top, already moving. Restyle it in the catalog or record it.';
+        document.getElementById('studio').scrollIntoView({behavior:'smooth',block:'start'});
+      };
+      im.src=url;
+    }catch(e){ vidStatus.textContent='This browser blocked grabbing that video’s frame. Try a video file from this device.'; }
+  });
+  dlFrameBtn.addEventListener('click',function(){
+    if(!hasVideo || refVideo.readyState<2){ vidStatus.textContent='Play or scrub the video to the moment you want first.'; return; }
+    try{
+      var a=document.createElement('a');
+      a.href=frameCanvas().toDataURL('image/png');
+      a.download='digital-freedom-frame.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      vidStatus.textContent='Frame downloaded as a PNG photo.';
+    }catch(e){ vidStatus.textContent='This browser blocked saving that frame.'; }
+  });
+  // --- Download the cut: re-record just the trimmed section into a real video file ---
+  var cutRec=null, cutChunks=[], cutTimer=null, cutURL=null;
+  function stopCutRec(){
+    if(cutTimer){ clearInterval(cutTimer); cutTimer=null; }
+    if(cutRec && cutRec.state==='recording'){ try{ cutRec.stop(); }catch(e){} }
+  }
+  dlCutBtn.addEventListener('click',function(){
+    if(cutRec && cutRec.state==='recording'){ stopCutRec(); return; }
+    if(!hasVideo){ vidStatus.textContent='Add a video first.'; return; }
+    var grabStream = refVideo.captureStream || refVideo.mozCaptureStream;
+    if(typeof MediaRecorder==='undefined' || !grabStream){
+      vidStatus.textContent='Saving a cut as a video isn’t supported in this browser — try Chrome, Edge or Firefox. You can still loop the cut here and download frames as PNGs.';
+      return;
+    }
+    var mime=pickMime();
+    if(!mime){ vidStatus.textContent='Video recording isn’t supported in this browser — try Chrome, Edge, or Safari 14.1+.'; return; }
+    var start=(trimStart===null?0:trimStart);
+    var end=(trimEnd===null?(refVideo.duration||0):trimEnd);
+    var dur=end-start;
+    if(!isFinite(dur) || dur<=0.2){ vidStatus.textContent='Set a cut first (start and end), or load the video fully so its length is known.'; return; }
+    if(dur>120){ vidStatus.textContent='That cut is over 2 minutes — set a shorter cut (under 2 minutes) to download it.'; return; }
+    try{
+      refVideo.pause();
+      refVideo.currentTime=start;
+      var begin=function(){
+        refVideo.removeEventListener('seeked',begin);
+        var stream=grabStream.call(refVideo);
+        cutChunks=[];
+        cutRec=new MediaRecorder(stream,{mimeType:mime, videoBitsPerSecond:6000000});
+        cutRec.ondataavailable=function(e){ if(e.data.size) cutChunks.push(e.data); };
+        cutRec.onstop=function(){
+          if(cutTimer){ clearInterval(cutTimer); cutTimer=null; }
+          dlCutBtn.textContent='⬇ Download the cut (video)'; dlCutBtn.classList.remove('recording'); dlCutBtn.disabled=false;
+          if(!cutChunks.length){ vidStatus.textContent='The cut came out empty — play the video once, then try again.'; return; }
+          var type=mime.split(';')[0];
+          var ext = type==='video/mp4' ? 'mp4' : 'webm';
+          var blob=new Blob(cutChunks,{type:type});
+          if(cutURL) URL.revokeObjectURL(cutURL);
+          cutURL=URL.createObjectURL(blob);
+          var a=document.createElement('a');
+          a.href=cutURL; a.download='digital-freedom-cut.'+ext;
+          document.body.appendChild(a); a.click(); a.remove();
+          vidStatus.textContent='✅ Cut saved — your '+fmtT(dur)+' video file is downloading.';
+        };
+        cutRec.start(200);
+        refVideo.play();
+        dlCutBtn.textContent='■ Stop & save cut'; dlCutBtn.classList.add('recording');
+        vidStatus.textContent='Recording your cut ('+fmtT(start)+' → '+fmtT(end)+') — it plays through once while it saves…';
+        var t0=performance.now();
+        cutTimer=setInterval(function(){
+          var left=Math.max(0,Math.ceil(dur-(performance.now()-t0)/1000));
+          vidStatus.textContent='Recording your cut… '+left+'s left (tap “Stop & save cut” to finish early)';
+          if((performance.now()-t0)/1000>=dur) stopCutRec();
+        },250);
+      };
+      if(Math.abs(refVideo.currentTime-start)<0.05 && refVideo.readyState>=2) begin();
+      else refVideo.addEventListener('seeked',begin);
+    }catch(err){ vidStatus.textContent='Saving the cut isn’t supported in this browser.'; }
+  });
+  captureBtn.addEventListener('click',function(){
+    captureOn=!captureOn; capPrev=null; capDX=0; capDY=0; capEnergy=0;
+    captureBtn.textContent=captureOn?'🕺 Motion capture: ON':'🕺 Motion capture: OFF';
+    captureBtn.classList.toggle('on',captureOn);
+    captureInfo.innerHTML='';
+    var s=document.createElement('span'); s.className='tag';
+    s.textContent=captureOn?'🕺 Capturing — play the video and your photo copies its movement':'Motion capture copies the video’s movement onto your photo, live';
+    captureInfo.appendChild(s);
+    if(captureOn){
+      if(!img) vidStatus.textContent='Motion capture is ON. Add a photo (or grab a frame), press play on the video, and the photo will move the way the video moves.';
+      else { if(refVideo.paused) refVideo.play(); if(!playing) startPlay(); vidStatus.textContent='Motion capture is live — your photo is copying the video’s movement.'; }
+    } else {
+      vidStatus.textContent='Motion capture off. Your photo follows your words again.';
+    }
+    updateStatus();
+  });
+
+  // ============ CATALOG ============
+  var CATALOG={
+    wardrobe:[
+      {ic:'👙',sub:'Swimwear',name:'Poolside Chic',desc:'Bright one-piece, sunny poolside light.',filter:'saturate(1.35) contrast(1.06) brightness(1.06)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to an elegant bright one-piece swimsuit, poolside setting, sunny glamour lighting, photorealistic, high detail'},
+      {ic:'🏖️',sub:'Swimwear',name:'Beach Glow',desc:'Bikini look, golden beach light.',filter:'saturate(1.3) brightness(1.1) sepia(0.18)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to a stylish bikini, golden-hour beach light, soft ocean background, photorealistic, high detail'},
+      {ic:'🌴',sub:'Swimwear',name:'Tropical Resort',desc:'Resort swim look, palm shade, vivid color.',filter:'saturate(1.5) contrast(1.1)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to a colorful tropical resort swimsuit with a light sarong, palm trees and resort pool behind, vivid color, photorealistic'},
+      {ic:'💃',sub:'Glamour',name:'Red Carpet',desc:'Evening gown, flash-bulb glamour.',filter:'contrast(1.14) saturate(1.2) brightness(1.03)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to a sparkling red-carpet evening gown, glamorous event lighting, elegant pose, photorealistic, high detail'},
+      {ic:'✨',sub:'Glamour',name:'Golden Gown',desc:'Gold tones, soft studio shine.',filter:'sepia(0.28) saturate(1.25) brightness(1.07)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to a shimmering gold glamour gown, warm studio lighting, luxury editorial style, photorealistic'},
+      {ic:'📸',sub:'Glamour',name:'Studio Diva',desc:'High-fashion studio portrait look.',filter:'contrast(1.22) saturate(1.1)',prompt:'Studio glamour portrait, face forward and clearly visible, change the outfit to a high-fashion designer dress, dramatic studio lighting, magazine cover quality, photorealistic'},
+      {ic:'🧢',sub:'Trendy',name:'Street Style',desc:'Everyday cool, city backdrop energy.',filter:'contrast(1.12) saturate(1.18)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to trendy street style — graphic jacket, fitted top and cargo pants (no denim), city backdrop, natural daylight, photorealistic'},
+      {ic:'🌃',sub:'Trendy',name:'Neon Night',desc:'Bold colors under city neon.',filter:'saturate(1.55) contrast(1.18) brightness(0.98)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to a bold neon-night trendy look, glowing city signs behind, cinematic night lighting, photorealistic'},
+      {ic:'🛍️',sub:'Trendy',name:'Shopping Day',desc:'Fresh casual outfit, bright and clean.',filter:'brightness(1.09) saturate(1.22)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to a fresh trendy shopping-day outfit — bright co-ord set and white sneakers (no denim), sunny street, photorealistic'},
+      {ic:'🛏️',sub:'Sleepwear',name:'Cozy Morning',desc:'Soft pajamas, warm morning light.',filter:'brightness(1.1) sepia(0.14) saturate(1.05)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to soft cozy pajamas, warm morning bedroom light, relaxed and natural, photorealistic'},
+      {ic:'🌙',sub:'Sleepwear',name:'Silk Evening',desc:'Silk pajama set, calm night tones.',filter:'brightness(0.97) saturate(1.12) contrast(1.05) hue-rotate(-8deg)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to an elegant silk pajama set, calm evening lamp light, photorealistic, high detail'},
+      {ic:'🧸',sub:'Sleepwear',name:'Soft Lounge',desc:'Comfy lounge set, weekend mood.',filter:'brightness(1.07) saturate(1.08) contrast(0.97)',prompt:'Full-body photo, face forward and clearly visible, change the outfit to a comfy pastel lounge set, soft daylight at home, cozy weekend mood, photorealistic'}
+    ],
+    photo:[
+      {ic:'🎬',sub:'Photography',name:'Cinematic',desc:'Movie-still color and contrast.',filter:'contrast(1.18) saturate(1.12) brightness(0.99)',prompt:'Restyle this photo as a cinematic movie still: teal-and-warm color grade, soft film grain, dramatic light, face forward and clearly visible, full body in frame'},
+      {ic:'🤵',sub:'Photography',name:'Portrait Pro',desc:'Clean, sharp professional portrait.',filter:'contrast(1.08) brightness(1.05) saturate(1.05)',prompt:'Restyle this photo as a professional studio portrait: clean background, soft key light, sharp focus on the face, face forward, magazine quality'},
+      {ic:'🎞️',sub:'Photography',name:'Vintage Film',desc:'Warm faded 70s film look.',filter:'sepia(0.42) contrast(0.94) brightness(1.05) saturate(0.85)',prompt:'Restyle this photo with a vintage 1970s film look: warm faded colors, gentle grain, soft vignette, nostalgic light, face forward and clearly visible'},
+      {ic:'⚫',sub:'Photography',name:'Black & White',desc:'Timeless monochrome.',filter:'grayscale(1) contrast(1.18)',prompt:'Convert this photo to timeless black and white: rich contrast, deep blacks, bright highlights, classic portrait photography, face forward and clearly visible'},
+      {ic:'🌇',sub:'Photography',name:'Golden Hour',desc:'Sunset warmth and glow.',filter:'sepia(0.24) saturate(1.3) brightness(1.09)',prompt:'Restyle this photo at golden hour: warm sunset glow, long soft shadows, glowing skin tones, dreamy background, face forward and clearly visible, full body in frame'},
+      {ic:'👠',sub:'Photography',name:'Fashion Editorial',desc:'Bold magazine-shoot styling.',filter:'contrast(1.24) saturate(1.22)',prompt:'Restyle this photo as a high-fashion editorial shoot: bold pose, striking background, hard light and shadow, Vogue-style composition, face forward, full body in frame'},
+      {ic:'📷',sub:'Photography',name:'Polaroid',desc:'Instant-photo frame feel, soft fade.',filter:'sepia(0.18) brightness(1.12) contrast(0.9) saturate(1.1)',prompt:'Restyle this photo as a Polaroid instant photo: soft faded colors, white border frame, gentle flash look, candid and fun, face forward and clearly visible'},
+      {ic:'☁️',sub:'Photography',name:'Dream Soft',desc:'Soft, hazy, romantic light.',filter:'brightness(1.13) contrast(0.88) saturate(1.12)',prompt:'Restyle this photo with a soft dreamy look: hazy romantic light, gentle glow, pastel tones, ethereal mood, face forward and clearly visible'}
+    ],
+    transform:[
+      {ic:'🌸',sub:'Animation',name:'Turn to Anime',desc:'Bright anime style, big color.',filter:'saturate(1.65) contrast(1.16) brightness(1.06)',prompt:'Transform this person into anime style: clean line art, bright cel shading, expressive eyes, same pose and outfit, face forward and clearly visible, full body'},
+      {ic:'💥',sub:'Animation',name:'Comic Book',desc:'Bold ink lines, halftone pop.',filter:'saturate(1.5) contrast(1.3)',prompt:'Transform this photo into a comic book panel: bold ink outlines, halftone dots, punchy primary colors, same pose, face forward and clearly visible, full body'},
+      {ic:'🎨',sub:'Animation',name:'Oil Painting',desc:'Classic painted portrait.',filter:'sepia(0.22) contrast(1.05) saturate(1.18)',prompt:'Transform this photo into a classic oil painting: visible brush strokes, rich warm tones, museum portrait style, same pose and face, full body in frame'},
+      {ic:'🖌️',sub:'Animation',name:'Watercolor',desc:'Light washes, paper texture.',filter:'brightness(1.14) saturate(1.25) contrast(0.9)',prompt:'Transform this photo into a watercolor painting: soft color washes, paper texture, gentle edges, same pose and face, face forward, full body'},
+      {ic:'🧑‍🎤',sub:'Animation',name:'3D Character',desc:'Pixar-style 3D avatar look.',filter:'saturate(1.4) contrast(1.08) brightness(1.05)',prompt:'Transform this person into a stylized 3D animated movie character: smooth render, big expressive features, same outfit and pose, face forward and clearly visible, full body'},
+      {ic:'💄',sub:'Face change',name:'Glam Makeup',desc:'Makeup glow, polished finish.',filter:'brightness(1.07) saturate(1.28) contrast(1.04)',prompt:'Apply a glamorous makeup look to the face in this photo: glowing skin, defined eyes, glossy lips, polished beauty finish — keep the same person, face forward and clearly visible'},
+      {ic:'🌿',sub:'Face change',name:'Fresh & Natural',desc:'Clean natural beauty look.',filter:'brightness(1.1) saturate(1.1) contrast(0.99)',prompt:'Give the face in this photo a fresh natural beauty look: clean glowing skin, soft blush, no heavy makeup — keep the same person, face forward and clearly visible'},
+      {ic:'🔄',sub:'Face change',name:'Face Swap Prompt',desc:'Writes the swap prompt for an engine.',filter:'',prompt:'Face swap: take the face from the second photo and place it naturally on the person in the first photo — match skin tone, lighting and angle, keep the body, outfit and background unchanged, face forward and clearly visible, photorealistic'}
+    ],
+    motion:[
+      {ic:'💃',sub:'Dance',name:'Dance Beat',desc:'Bounce, sway and spin to a beat.',motion:'dance fast, bounce and spin, hair swaying, party energy',prompt:'The person dances energetically to an upbeat beat: bouncing, swaying hips, spinning around, hair and clothes swaying, smiling, face forward and clearly visible, full body in frame, smooth realistic motion'},
+      {ic:'😄',sub:'Joy',name:'Jump & Cheer',desc:'Jumping up laughing, waving.',motion:'jump up and down laughing, wave, bounce, zoom in closer',prompt:'The person jumps up and down laughing with joy, waves at the camera, full of energy, hair bouncing with every jump, face forward and clearly visible, full body in frame'},
+      {ic:'🚶',sub:'Movement',name:'Confident Walk',desc:'Walk forward like a runway strut.',motion:'sway, walk forward, zoom in closer, breathe',prompt:'The person walks confidently toward the camera like a runway strut: steady steps, natural arm swing, hair swaying, face forward and clearly visible, full body in frame the whole time'},
+      {ic:'👋',sub:'Greeting',name:'Wave & Blow a Kiss',desc:'Wave hello, then blow a kiss.',motion:'wave, smile, breathe and blink',prompt:'The person waves hello with a big smile, then blows a kiss to the camera, blinking and breathing naturally, face forward and clearly visible'},
+      {ic:'🌀',sub:'Movement',name:'Spin & Laugh',desc:'A happy full spin.',motion:'spin around, laugh, hair swaying, sparkles',prompt:'The person spins around happily and laughs, hair and clothes flowing with the spin, ending facing the camera, face forward and clearly visible, full body in frame'},
+      {ic:'💇',sub:'Movement',name:'Hair Flip',desc:'Slow hair flip with a smile.',motion:'hair swaying, sway, smile, breathe',prompt:'The person does a slow dramatic hair flip, hair sweeping and settling naturally, then smiles at the camera, face forward and clearly visible'},
+      {ic:'🌿',sub:'Calm',name:'Alive & Breathing',desc:'Breathing, blinking, gentle sway.',motion:'breathe slowly, blink, sway gently, hair swaying, calm and alive',prompt:'Bring this photo to life: the person breathes naturally, blinks, sways gently, hair and clothes move softly, small natural movements, face forward and clearly visible, calm and realistic'},
+      {ic:'🎈',sub:'Dreamy',name:'Float & Sparkle',desc:'Floating gently with sparkles.',motion:'float up and down, sparkles around, breathe',prompt:'The person floats gently up and down as if weightless, sparkles drifting around, calm happy expression, face forward and clearly visible, full body in frame'},
+      {ic:'🌧️',sub:'Scene',name:'Rain Romance',desc:'Rain falling, soft zoom in.',motion:'rain falling, breathe, sway gently, zoom in',prompt:'Gentle rain falls around the person as they breathe and sway softly, smiling, wet hair strands moving slightly, camera slowly zooms in, face forward and clearly visible'},
+      {ic:'❄️',sub:'Scene',name:'Snow Day',desc:'Snowfall and a happy shiver-shake.',motion:'snow falling, shake, smile, breathe',prompt:'Snow falls around the person; they smile, give a happy little shiver-shake and breathe visible cold air, face forward and clearly visible, full body in frame'},
+      {ic:'🎊',sub:'Party',name:'Confetti Party',desc:'Confetti, bounce and celebration.',motion:'bounce, dance, confetti falling, smile',prompt:'Confetti rains down as the person bounces and dances in celebration, laughing, arms moving with the beat, face forward and clearly visible, full body in frame'},
+      {ic:'🔍',sub:'Camera',name:'Zoom In Close',desc:'Slow push-in toward the face.',motion:'zoom in closer, breathe, blink, smile',prompt:'The camera slowly zooms in from full body to a close view of the smiling face while the person breathes and blinks naturally, face forward and clearly visible the whole time'}
+    ]
+  };
+  var CAT_INFO={
+    wardrobe:'👗 Wardrobe — swimwear, glamour, trendy & sleepwear',
+    photo:'📷 Photo styles — every classic way to shoot a picture',
+    transform:'✨ Face & animation — face changes and turning your pic into art',
+    motion:'🕺 Motion prompts — the words that make a person move, ready to run'
+  };
+  var catGrid=document.getElementById('catGrid'), catInfo=document.getElementById('catInfo');
+  var curCat='wardrobe';
+  function renderCatalog(){
+    catGrid.innerHTML='';
+    catInfo.innerHTML=''; var t=document.createElement('span'); t.className='tag'; t.textContent=CAT_INFO[curCat]; catInfo.appendChild(t);
+    CATALOG[curCat].forEach(function(item){
+      var b=document.createElement('button'); b.className='cat-card';
+      if(lookName===item.name) b.classList.add('selected');
+      var ic=document.createElement('span'); ic.className='ic'; ic.textContent=item.ic;
+      var sub=document.createElement('span'); sub.className='sub'; sub.textContent=item.sub;
+      var nm=document.createElement('b'); nm.textContent=item.name;
+      var ds=document.createElement('span'); ds.className='desc'; ds.textContent=item.desc;
+      b.appendChild(ic); b.appendChild(sub); b.appendChild(nm); b.appendChild(ds);
+      b.addEventListener('click',function(){ applyCatalogItem(item); });
+      catGrid.appendChild(b);
+    });
+  }
+  function applyCatalogItem(item){
+    genPromptEl.value=item.prompt;
+    copyInfoEl.innerHTML=''; var s=document.createElement('span'); s.className='tag';
+    if(item.motion){
+      commandEl.value=item.motion;
+      scriptEl.value='';
+      lookName=''; lookFilter='';
+      s.textContent='▶ “'+item.name+'” is running — prompt written in the box below';
+      parse(); if(img && !playing) startPlay();
+    } else {
+      lookFilter=item.filter||''; lookName=item.name;
+      s.textContent='✓ “'+item.name+'” look is on your photo — full prompt in the box below';
+      if(img && !playing) drawFrame(lastT||0);
+    }
+    copyInfoEl.appendChild(s);
+    renderCatalog(); updateStatus();
+    document.getElementById('catalog').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  document.querySelectorAll('#catTabs .tab').forEach(function(tb){
+    tb.addEventListener('click',function(){
+      document.querySelectorAll('#catTabs .tab').forEach(function(x){x.classList.remove('active');});
+      tb.classList.add('active'); curCat=tb.getAttribute('data-cat'); renderCatalog();
+    });
+  });
+  document.getElementById('clearLookBtn').addEventListener('click',function(){
+    lookFilter=''; lookName=''; renderCatalog(); updateStatus();
+    if(img && !playing) drawFrame(lastT||0);
+  });
+  document.getElementById('copyPromptBtn').addEventListener('click',function(){
+    var txt=genPromptEl.value.trim();
+    copyInfoEl.innerHTML='';
+    var s=document.createElement('span'); s.className='tag';
+    if(!txt){ s.textContent='Tap a catalog card first — its prompt lands in the box'; copyInfoEl.appendChild(s); return; }
+    function done(){ s.textContent='📋 Prompt copied — paste it into Veo, Luma, Kling, or any engine'; copyInfoEl.appendChild(s); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ genPromptEl.select(); s.textContent='Prompt selected — copy it from the box'; copyInfoEl.appendChild(s); }); }
+    else { genPromptEl.select(); s.textContent='Prompt selected — copy it from the box'; copyInfoEl.appendChild(s); }
+  });
+  document.getElementById('promptToMotionBtn').addEventListener('click',function(){
+    var txt=genPromptEl.value.trim();
+    if(!txt){ copyInfoEl.innerHTML='<span class="tag none">Tap a catalog card first</span>'; return; }
+    commandEl.value=txt; scriptEl.value=''; parse();
+    if(img && !playing) startPlay();
+    document.getElementById('studio').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  renderCatalog();
+  parse();
+})();
+</script>
+</body>
+</html>
